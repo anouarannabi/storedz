@@ -1,1 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#100b1d">
+<title>ذهبك | أسعار الذهب المباشرة</title>
+<style>
+:root{
+ --bg:#100b1d;--panel:#191229;--panel2:#241936;--line:#3b2b50;
+ --text:#f8f4ff;--muted:#b8abc9;--gold:#e8bd63;--gold2:#f7dfa1;
+ --green:#65d6a5;--red:#ff818b;--purple:#8f69bd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -12%,#49305f 0,transparent 38%),radial-gradient(ellipse at 0 55%,#21142f 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#ffebba,#c38d35);display:grid;place-items:center;color:#24172e;font-size:25px;box-shadow:0 8px 24px #d9a94b30}
+.brand h1{font-size:22px;margin:0;color:var(--gold2);letter-spacing:.2px}
+.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;background:#17372e;padding:8px 12px;border:1px solid #2c624e;border-radius:30px;white-space:nowrap}
+.dot{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 10px currentColor}
+.hero{background:linear-gradient(125deg,#2b1b40,#1b142b 65%,#342344);border:1px solid #705633;border-radius:24px;padding:25px;position:relative;overflow:hidden;box-shadow:0 18px 45px #05030b55}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #e8bd6325;border-radius:50%;pointer-events:none}
+.hero:before{width:250px;height:250px;left:-90px;top:-130px;box-shadow:0 0 0 24px #e8bd6309,0 0 0 50px #e8bd6306}
+.hero:after{width:120px;height:120px;right:-70px;bottom:-80px;box-shadow:0 0 0 20px #e8bd6308}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:650}
+.price{font-size:clamp(36px,7vw,60px);font-weight:850;letter-spacing:-1.5px;margin:5px 0 0;direction:ltr;text-align:right;color:var(--gold2);text-shadow:0 5px 24px #e8bd6325}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:22px}
+.stat{background:#100b1d75;border:1px solid #e8bd6325;border-radius:15px;padding:12px 13px;backdrop-filter:blur(6px)}
+.stat span{display:block;color:var(--muted);font-size:11px}
+.stat b{font-size:15px;direction:ltr;display:block;text-align:right;margin-top:4px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.refresh{color:var(--muted);font-size:11px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:17px}
+.card{background:linear-gradient(145deg,#1d1530,#171124);border:1px solid var(--line);border-radius:19px;padding:19px;margin-bottom:16px;box-shadow:0 10px 28px #05030b30}
+.card h2{font-size:17px;margin:0 0 14px;color:var(--gold2);display:flex;align-items:center;gap:8px}
+.card h2:before{content:"";width:4px;height:18px;border-radius:5px;background:linear-gradient(var(--gold2),#b98535)}
+.hint{font-size:12px;color:var(--muted);margin:-7px 0 13px}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{color:var(--gold);font-weight:600;font-size:12px;text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
+.table td{padding:12px 8px;border-bottom:1px solid #3b2b506b}
+.table tr:last-child td{border:0}
+.karat{font-weight:750}
+.usd,.dzd{direction:ltr;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dzd{color:var(--gold2);font-weight:750}
+.badge{font-size:10px;color:#24172e;background:linear-gradient(120deg,#f7dfa1,#d5a449);border-radius:6px;padding:2px 6px;margin-right:5px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,select{width:100%;background:#100b1d;border:1px solid #4a365f;border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8bd6318}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{margin-top:15px;background:linear-gradient(120deg,#302044,#21172f);border:1px solid #80643c;border-radius:15px;padding:16px}
+.result small{color:var(--muted)}
+.result strong{display:block;font-size:26px;color:var(--gold2);margin-top:3px;direction:ltr;text-align:right}
+.result .secondary{font-size:14px;color:var(--text);margin-top:4px}
+.btn{border:1px solid transparent;background:linear-gradient(120deg,#f6d991,#d5a449);color:#25182c;border-radius:11px;padding:10px 15px;font:inherit;font-weight:750;cursor:pointer;transition:transform .18s,filter .18s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.secondary{background:#302342;color:var(--text);border:1px solid #59436e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:13px}
+.error{color:var(--red);font-size:12px;min-height:18px;margin-top:4px}
+.source{color:var(--muted);font-size:11px;margin-top:12px}
+.source a{color:var(--gold)}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr}.wrap{padding:15px 12px 30px}
+ .hero{padding:19px}.stats{gap:7px}.stat{padding:10px 8px}
+ .stat b{font-size:12px}.table{font-size:12px}.table th{font-size:11px}
+ .table td{padding:11px 4px}.card{padding:16px}
+}
+@media(max-width:380px){.brand h1{font-size:19px}.brand p{font-size:10px}.status{font-size:10px;padding:7px 9px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">◆</div><div><h1>ذهبك</h1><p>أسعار الذهب العالمية بالدولار والدينار الجزائري</p></div></div>
+ <div class="status" id="status"><i class="dot"></i><span>جاري الاتصال...</span></div>
+</header>
 
+<section class="hero">
+ <div class="eyebrow">سعر أونصة الذهب الفوري · XAU / USD</div>
+ <div class="price" id="ouncePrice">—</div>
+ <div class="sub">دولار أمريكي للأونصة الواحدة (31.1034768 غرام)</div>
+ <div class="stats">
+  <div class="stat"><span>سعر غرام 24 قيراط</span><b id="g24">—</b></div>
+  <div class="stat"><span>سعر غرام 24 بالدينار</span><b id="d24">—</b></div>
+  <div class="stat"><span>سعر الصرف المعتمد</span><b id="rateView">270 دج / $</b></div>
+ </div>
+ <div class="refresh" id="updated">آخر تحديث: —</div>
+</section>
+
+<div class="grid">
+ <main>
+  <section class="card">
+   <h2>أسعار الغرام حسب العيار</h2>
+   <p class="hint">السعر النظري للذهب الخام دون مصنعية أو هامش التاجر</p>
+   <table class="table">
+    <thead><tr><th>العيار</th><th class="usd">بالدولار</th><th class="dzd">بالدينار</th></tr></thead>
+    <tbody id="karatRows"><tr><td colspan="3">بانتظار بيانات السوق...</td></tr></tbody>
+   </table>
+  </section>
+  <section class="card">
+   <h2>حاسبة قيمة الذهب</h2>
+   <p class="hint">أدخل الوزن واختر العيار لمعرفة القيمة التقديرية</p>
+   <div class="fields">
+    <div><label for="weight">الوزن بالغرام</label><input id="weight" type="number" min="0" step="0.01" value="10" inputmode="decimal"></div>
+    <div><label for="karat">العيار</label><select id="karat"><option value="24">24 قيراط</option><option value="22">22 قيراط</option><option value="21" selected>21 قيراط</option><option value="18">18 قيراط</option><option value="14">14 قيراط</option><option value="12">12 قيراط</option><option value="9">9 قيراط</option></select></div>
+   </div>
+   <div class="result"><small>القيمة التقديرية للوزن المحدد</small><strong id="calcDzd">—</strong><div class="secondary" id="calcUsd">—</div></div>
+   <div class="foot">الحساب يعتمد على السعر العالمي ونسبة نقاء العيار فقط.</div>
+  </section>
+ </main>
+ <aside>
+  <section class="card">
+   <h2>إعدادات التحويل</h2>
+   <p class="hint">سعر الدولار مقابل الدينار الجزائري</p>
+   <label for="exchange">1 دولار يساوي (دج)</label>
+   <input id="exchange" type="number" min="1" step="1" value="270" inputmode="decimal">
+   <div class="actions"><button class="btn" id="apply">تطبيق السعر</button><button class="btn secondary" id="reset">إرجاع 270</button></div>
+   <div class="source">سعر الصرف الافتراضي: 270 دج للدولار حسب اختيارك (سعر السكوار). يمكنك تغييره يدويا في أي وقت.</div>
+  </section>
+  <section class="card">
+   <h2>معلومات السوق</h2>
+   <table class="table">
+    <tbody>
+     <tr><td>رمز الذهب</td><td class="usd">XAU</td></tr>
+     <tr><td>وحدة التسعير</td><td>أونصة</td></tr>
+     <tr><td>مصدر السعر</td><td class="usd">Gold API</td></tr>
+     <tr><td>التحديث التلقائي</td><td>كل 60 ثانية</td></tr>
+    </tbody>
+   </table>
+   <div class="source">أسعار السوق العالمية قد تتغير باستمرار. قد يتوقف التداول أو تقل التحديثات خلال عطلة الأسواق.</div>
+  </section>
+ </aside>
+</div>
+<div class="error" id="error" role="status"></div>
+<div class="foot">تم تطوير هذا الموقع بواسطة @anouar.annabi.dz@gmail.com</div>
+</div>
+<script>
+const API='https://api.gold-api.com/price/XAU';
+const OUNCE_GRAMS=31.1034768;
+const karats=[24,22,21,18,14,12,9];
+let spot=null, exchange=270, lastUpdated=null;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function gramPrice(k){return spot/OUNCE_GRAMS*(k/24)}
+function render(){
+ if(!Number.isFinite(spot)) return;
+ $('ouncePrice').textContent='$ '+fmt(spot,2);
+ $('g24').textContent='$ '+fmt(gramPrice(24),2);
+ $('d24').textContent=fmt(gramPrice(24)*exchange,0)+' دج';
+ $('rateView').textContent=fmt(exchange,0)+' دج / $';
+ $('karatRows').innerHTML=karats.map(k=>{
+  const usd=gramPrice(k), dzd=usd*exchange;
+  return `<tr><td class="karat">${k} قيراط ${k===24?'<span class="badge">نقي</span>':''}</td><td class="usd">$ ${fmt(usd,2)}</td><td class="dzd">${fmt(dzd,0)} دج</td></tr>`;
+ }).join('');
+ updateCalc();
+}
+function updateCalc(){
+ if(!Number.isFinite(spot))return;
+ const w=Math.max(0,Number($('weight').value)||0), k=Number($('karat').value);
+ const usd=gramPrice(k)*w, dzd=usd*exchange;
+ $('calcDzd').textContent=fmt(dzd,0)+' دج';
+ $('calcUsd').textContent='$ '+fmt(usd,2);
+}
+async function loadPrice(){
+ const status=$('status'), err=$('error');
+ try{
+  status.innerHTML='<i class="dot"></i><span>تحديث السعر...</span>';
+  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
+  const res=await fetch(API,{cache:'no-store',signal:controller.signal}); clearTimeout(timeout);
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  const value=Number(data.price);
+  if(!Number.isFinite(value)||value<=0)throw new Error('Invalid price data');
+  spot=value; lastUpdated=data.updatedAt?new Date(data.updatedAt):new Date();
+  $('updated').textContent='آخر تحديث من المصدر: '+lastUpdated.toLocaleString('ar-DZ');
+  status.innerHTML='<i class="dot"></i><span>السعر متصل</span>';
+  err.textContent=''; render();
+ }catch(e){
+  status.innerHTML='<i class="dot"></i><span>تعذر التحديث</span>';
+  err.textContent=spot?'تعذر جلب تحديث جديد. نعرض آخر سعر تم استلامه.':'لم نتمكن من جلب السعر. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.';
+ }
+}
+$('apply').addEventListener('click',()=>{
+ const v=Number($('exchange').value);
+ if(!Number.isFinite(v)||v<=0){$('error').textContent='أدخل سعر صرف صحيحا.';return}
+ exchange=v;render();$('error').textContent='';
+});
+$('reset').addEventListener('click',()=>{$('exchange').value=270;exchange=270;render();$('error').textContent=''});
+$('weight').addEventListener('input',updateCalc);
+$('karat').addEventListener('change',updateCalc);
+loadPrice();setInterval(loadPrice,60000);
+</script>
+</body>
+  </html>
+  
